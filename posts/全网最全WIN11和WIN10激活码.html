@@ -41,7 +41,11 @@
             header .container { flex-direction: column; gap: 10px; }
             header nav a { margin-left: 10px; margin-right: 10px; }
         }
-    </style>
+            /* ===== 浏览量计数器 ===== */
+        .visit-counter { text-align: center; color: #999; font-size: 0.82rem; margin-top: 10px; line-height: 1.9; }
+        .visit-counter span { color: #1a73e8; font-weight: 600; }
+        .visit-counter .sep { color: #ccc; margin: 0 8px; font-weight: normal; }
+</style>
 </head>
 <body>
     <header>
@@ -152,7 +156,12 @@
 <p>6、这时我们打开计算机系统属性，就可以看到Windows已激活。</p>
 <p><img src="https://i0.hdslb.com/bfs/article/c5ba208b81f15496834063f10a236f6269e38c8e.png@1192w.webp" alt="" loading="lazy"></p>
         </article>
-        <footer>© 2025 嘉驰科技Blog. All rights reserved.</footer>
+        <footer>
+    <div class="visit-counter">
+        👀 总访问 <span id="busuanzi_value_site_pv">—</span> 次<span class="sep">|</span>👤 访客 <span id="busuanzi_value_site_uv">—</span> 人<span class="sep">|</span>📄 本文阅读 <span id="busuanzi_value_page_pv">—</span> 次
     </div>
+© 2025 嘉驰科技Blog. All rights reserved.</footer>
+    </div>
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>

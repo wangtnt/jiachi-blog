@@ -37,6 +37,10 @@
   .red{color:var(--red);font-size:13px}
   .note{font-size:12px;color:var(--sub);margin-top:6px}
   footer{text-align:center;color:var(--sub);font-size:12px;padding:18px}
+        /* ===== 浏览量计数器 ===== */
+        .visit-counter { text-align: center; color: #999; font-size: 0.82rem; margin-top: 10px; line-height: 1.9; }
+        .visit-counter span { color: #1a73e8; font-weight: 600; }
+        .visit-counter .sep { color: #ccc; margin: 0 8px; font-weight: normal; }
 </style>
 </head>
 <body>
@@ -100,7 +104,11 @@
   </div>
 </div>
 
-<footer>本助手只做"想词+记步骤+复制"，所有动作仍在闲鱼APP内手动点，100%合规。</footer>
+<footer>
+    <div class="visit-counter">
+        👀 总访问 <span id="busuanzi_value_site_pv">—</span> 次<span class="sep">|</span>👤 访客 <span id="busuanzi_value_site_uv">—</span> 人<span class="sep">|</span>📄 本文阅读 <span id="busuanzi_value_page_pv">—</span> 次
+    </div>
+本助手只做"想词+记步骤+复制"，所有动作仍在闲鱼APP内手动点，100%合规。</footer>
 
 <script>
 const MODE_KEY="xianyu_mode", CHK_KEY="xianyu_chk_";
@@ -189,5 +197,6 @@ function setMode(m){
 render();
 setMode(localStorage.getItem(MODE_KEY)||"A");
 </script>
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>

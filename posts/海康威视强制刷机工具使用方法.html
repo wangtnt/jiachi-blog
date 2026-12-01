@@ -41,7 +41,11 @@
             header .container { flex-direction: column; gap: 10px; }
             header nav a { margin-left: 10px; margin-right: 10px; }
         }
-    </style>
+            /* ===== 浏览量计数器 ===== */
+        .visit-counter { text-align: center; color: #999; font-size: 0.82rem; margin-top: 10px; line-height: 1.9; }
+        .visit-counter span { color: #1a73e8; font-weight: 600; }
+        .visit-counter .sep { color: #ccc; margin: 0 8px; font-weight: normal; }
+</style>
 </head>
 <body>
     <header>
@@ -82,7 +86,12 @@
 <p><strong>注意，提示升级完成后机器会重启，这时一定要将HIKTOOL软件关闭，不然会不停的刷机重启，刷机重启</strong></p>
 <p><img src="../images/海康威视强制刷机工具使用方法/image.png" alt="image.png" loading="lazy"></p>
         </article>
-        <footer>© 2025 嘉驰科技Blog. All rights reserved.</footer>
+        <footer>
+    <div class="visit-counter">
+        👀 总访问 <span id="busuanzi_value_site_pv">—</span> 次<span class="sep">|</span>👤 访客 <span id="busuanzi_value_site_uv">—</span> 人<span class="sep">|</span>📄 本文阅读 <span id="busuanzi_value_page_pv">—</span> 次
     </div>
+© 2025 嘉驰科技Blog. All rights reserved.</footer>
+    </div>
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>

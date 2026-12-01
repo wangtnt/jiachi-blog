@@ -550,7 +550,11 @@
             header nav { gap: 2px; }
             header nav a { padding: 6px 10px; font-size: 0.84rem; }
         }
-        </style>
+                /* ===== 浏览量计数器 ===== */
+        .visit-counter { text-align: center; color: #999; font-size: 0.82rem; margin-top: 10px; line-height: 1.9; }
+        .visit-counter span { color: #1a73e8; font-weight: 600; }
+        .visit-counter .sep { color: #ccc; margin: 0 8px; font-weight: normal; }
+</style>
 </head>
 <body>
     <header>
@@ -742,9 +746,14 @@
     </div>
 
     <footer>
+    <div class="visit-counter">
+        👀 总访问 <span id="busuanzi_value_site_pv">—</span> 次<span class="sep">|</span>👤 访客 <span id="busuanzi_value_site_uv">—</span> 人<span class="sep">|</span>📄 本文阅读 <span id="busuanzi_value_page_pv">—</span> 次
+    </div>
+
         <div class="container">
             © 2025–2026 嘉驰科技Blog · All rights reserved.
         </div>
     </footer>
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>

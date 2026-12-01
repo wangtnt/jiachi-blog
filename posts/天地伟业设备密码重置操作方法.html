@@ -41,7 +41,11 @@
             header .container { flex-direction: column; gap: 10px; }
             header nav a { margin-left: 10px; margin-right: 10px; }
         }
-    </style>
+            /* ===== 浏览量计数器 ===== */
+        .visit-counter { text-align: center; color: #999; font-size: 0.82rem; margin-top: 10px; line-height: 1.9; }
+        .visit-counter span { color: #1a73e8; font-weight: 600; }
+        .visit-counter .sep { color: #ccc; margin: 0 8px; font-weight: normal; }
+</style>
 </head>
 <body>
     <header>
@@ -109,7 +113,12 @@
 <p><strong>提示</strong>：操作完成后建议记录新密码，避免再次遗忘；涉及人工客服时，注意保护好设备 SN 等信息，仅提供给官方渠道。</p>
 </blockquote>
         </article>
-        <footer>© 2025 嘉驰科技Blog. All rights reserved.</footer>
+        <footer>
+    <div class="visit-counter">
+        👀 总访问 <span id="busuanzi_value_site_pv">—</span> 次<span class="sep">|</span>👤 访客 <span id="busuanzi_value_site_uv">—</span> 人<span class="sep">|</span>📄 本文阅读 <span id="busuanzi_value_page_pv">—</span> 次
     </div>
+© 2025 嘉驰科技Blog. All rights reserved.</footer>
+    </div>
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
