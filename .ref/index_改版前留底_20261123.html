@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嘉驰科技Blog - 网络技术与监控安防</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            color: #333;
+            line-height: 1.8;
+            background: #f5f7fa;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== 导航栏 ===== */
+        header {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 12px rgba(0,0,0,0.08);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 24px;
+        }
+        header h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        header h1 span {
+            background: linear-gradient(135deg, #4fc3f7, #1a73e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        header h1 em { color: #333; font-style: normal; }
+        header nav { display: flex; gap: 6px; }
+        header nav a {
+            color: #555;
+            text-decoration: none;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+        header nav a:hover {
+            color: #1a73e8;
+            background: #e8f0fe;
+        }
+
+        /* ===== Hero 区域 ===== */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            color: white;
+            padding: 90px 0 70px;
+            text-align: center;
+            /* 深邃科技蓝渐变 */
+            background: linear-gradient(160deg, #0a1628 0%, #0d2137 25%, #0f2b4a 50%, #103c66 75%, #0d3a6e 100%);
+            background-size: 220% 220%;
+            animation: heroFlow 16s ease infinite;
+        }
+        @keyframes heroFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* 网格线背景 */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(26,115,232,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26,115,232,0.08) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridShift 22s linear infinite;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
+        }
+        @keyframes gridShift {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+        /* 光晕装饰 */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(26,115,232,0.18) 0%, rgba(79,195,247,0.08) 40%, transparent 70%);
+            pointer-events: none;
+        }
+        /* 浮动光点 */
+        .hero-glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.45;
+            animation: floatOrb 8s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        .hero-glow-orb.orb1 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(26,115,232,0.45), transparent 70%);
+            top: 8%; right: 8%;
+            animation-delay: 0s;
+        }
+        .hero-glow-orb.orb2 {
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(79,195,247,0.35), transparent 70%);
+            bottom: 12%; left: 12%;
+            animation-delay: -4s;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, -20px) scale(1.1); }
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            animation: heroIn 0.9s ease both;
+        }
+        @keyframes heroIn {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 22px;
+            letter-spacing: 0.3px;
+        }
+        .hero-badge::before { content: '●'; color: #4fc3f7; font-size: 0.65rem; }
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        .hero h2 em { font-style: normal; background: linear-gradient(135deg, #4fc3f7, #81d4fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p {
+            font-size: 1.12rem;
+            opacity: 0.78;
+            max-width: 520px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+        }
+
+        /* 统计数字 - 玻璃态卡片 */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.22);
+            border-radius: 16px;
+            padding: 18px 28px;
+            min-width: 120px;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            background: rgba(255,255,255,0.16);
+            transform: translateY(-4px) scale(1.03);
+            border-color: rgba(79,195,247,0.55);
+            box-shadow: 0 10px 36px rgba(79,195,247,0.28);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            display: block;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff, #b3e5fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label {
+            font-size: 0.82rem;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+
+        /* ===== 分类标签区 ===== */
+        .categories {
+            background: white;
+            padding: 32px 0 28px;
+            margin-top: -28px;
+            position: relative;
+            z-index: 3;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -4px 24px rgba(0,0,0,0.06);
+        }
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .category-header::before {
+            content: '';
+            width: 4px;
+            height: 22px;
+            background: linear-gradient(180deg, #1a73e8, #4fc3f7);
+            border-radius: 2px;
+        }
+        .section-title {
+            font-size: 1.35rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .categories .container { display: block; }
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+        .category-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            background: #f5f7fa;
+            color: #444;
+            text-decoration: none;
+            border-radius: 22px;
+            font-size: 0.87rem;
+            font-weight: 500;
+            transition: all 0.28s cubic-bezier(.25,.8,.25,1);
+            border: 1px solid transparent;
+        }
+        .category-tag:hover {
+            background: linear-gradient(135deg, #1a73e8, #1565c0);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26,115,232,0.3);
+        }
+
+        /* ===== 文章区域 ===== */
+        .articles-section {
+            background: white;
+            padding: 38px 0 56px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .view-all {
+            color: #1a73e8;
+            text-decoration: none;
+            font-size: 0.93rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: gap 0.2s;
+        }
+        .view-all:hover { gap: 8px; }
+
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 20px;
+        }
+        /* 首篇文章大卡片 */
+        .article-card.featured {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            background: linear-gradient(135deg, #f8fbff 0%, #f0f5ff 100%);
+            border: 1px solid #d4e3f7;
+            overflow: hidden;
+        }
+        .article-card.featured .featured-left {
+            padding: 28px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .article-card.featured .featured-right {
+            background: linear-gradient(135deg, #1a73e8 0%, #1565c0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .article-card.featured .featured-right::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: gridRotate 30s linear infinite;
+            transform-origin: center;
+        }
+        @keyframes gridRotate {
+            0% { transform: rotate(0deg) scale(1.4); }
+            100% { transform: rotate(360deg) scale(1.4); }
+        }
+        .article-card.featured .featured-icon {
+            font-size: 4rem;
+            position: relative;
+            z-index: 1;
+            opacity: 0.95;
+        }
+        .article-card.featured .card-tag {
+            background: #1a73e8;
+            color: white;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+        }
+        .article-card.featured h3 {
+            font-size: 1.35rem;
+            margin-top: 12px;
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+        .article-card.featured .card-meta { font-size: 0.87rem; }
+        .article-card.featured .featured-desc {
+            color: #555;
+            font-size: 0.92rem;
+            margin-top: 8px;
+            line-height: 1.65;
+        }
+
+        /* 普通文章卡片 */
+        .article-card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            border: 1px solid #eee;
+            transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+        .article-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1a73e8, #4fc3f7);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(26,115,232,0.12);
+            border-color: #c5daf5;
+        }
+        .article-card:hover::before { opacity: 1; }
+        .article-card .card-tag {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #1a73e8;
+            padding: 3px 11px;
+            border-radius: 10px;
+            font-size: 0.74rem;
+            margin-bottom: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+        .article-card h3 {
+            font-size: 1.05rem;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-weight: 650;
+        }
+        .article-card .card-meta {
+            color: #999;
+            font-size: 0.83rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .article-card .card-meta .dot {
+            width: 4px;
+            height: 4px;
+            background: #ddd;
+            border-radius: 50%;
+        }
+
+        /* ===== 特色区域 ===== */
+        .features {
+            background: linear-gradient(180deg, #f0f4fa 0%, #e8edf5 100%);
+            padding: 56px 0;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .feature-item {
+            background: white;
+            text-align: center;
+            padding: 34px 24px;
+            border-radius: 16px;
+            border: 1px solid #e8ecf1;
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.07);
+            border-color: #c5daf5;
+        }
+        .feature-icon {
+            font-size: 2.6rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .feature-item h3 {
+            font-size: 1.1rem;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .feature-item p {
+            color: #777;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ===== 页脚 ===== */
+        footer {
+            text-align: center;
+            padding: 28px;
+            color: #aaa;
+            font-size: 0.84rem;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .hero { padding: 60px 0 50px; }
+            .hero h2 { font-size: 2rem; }
+            .hero-stats { gap: 12px; }
+            .stat-card { padding: 14px 20px; min-width: 100px; }
+            .stat-number { font-size: 1.6rem; }
+            .article-card.featured {
+                grid-template-columns: 1fr;
+            }
+            .article-card.featured .featured-right { padding: 24px; }
+            .article-card.featured .featured-icon { font-size: 3rem; }
+            .article-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            header nav { gap: 2px; }
+            header nav a { padding: 6px 10px; font-size: 0.83rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><span>嘉驰科技</span><em>Blog</em></h1>
+            <nav>
+                <a href="index.html">首页</a>
+                <a href="articles.html">文章</a>
+                <a href="about.html">关于</a>
+                <a href="contact.html">联系</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero 区域 -->
+    <div class="hero">
+        <div class="hero-glow-orb orb1"></div>
+        <div class="hero-glow-orb orb2"></div>
+        <div class="container">
+            <div class="hero-badge">持续更新中</div>
+            <h2>嘉驰科技<em>Blog</em></h2>
+            <p>专注网络技术、监控安防与实用经验分享<br>每一篇都来自一线工程实践</p>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-number">31</span>
+                    <span class="stat-label">篇文章</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">个分类</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2025</span>
+                    <span class="stat-label">年创立</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 分类标签 -->
+    <div class="categories">
+        <div class="container">
+            <div class="category-header">
+                <h3 class="section-title">📂 全部分类</h3>
+            </div>
+            <div class="tag-cloud">
+                <a href="articles.html" class="category-tag"><span>📡</span> 网络技术</a>
+                <a href="articles.html" class="category-tag"><span>📹</span> 监控器材管理工具软件</a>
+                <a href="articles.html" class="category-tag"><span>📷</span> 监控器材</a>
+                <a href="articles.html" class="category-tag"><span>📖</span> 说明书</a>
+                <a href="articles.html" class="category-tag"><span>📋</span> 交工文件</a>
+                <a href="articles.html" class="category-tag"><span>💡</span> Thinking</a>
+                <a href="articles.html" class="category-tag"><span>🐱</span> 养宠经验</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 最新文章 -->
+    <div class="articles-section">
+        <div class="container">
+            <div class="section-header">
+                <h3 class="section-title">🔥 最新文章</h3>
+                <a href="articles.html" class="view-all">查看全部 →</a>
+            </div>
+            <div class="article-grid">
+                <!-- 首篇：特色大卡片 -->
+                <a href="posts/闲鱼运营助手.html" class="article-card featured">
+                    <div class="featured-left">
+                        <span class="card-tag">网络技术</span>
+                        <h3>闲鱼监控店·每日运营助手</h3>
+                        <div class="card-meta">
+                            <span>📅 2026年8月30日</span>
+                        </div>
+                        <p class="featured-desc">一套合规的闲鱼流量运营小工具：标题草稿库、种草帖草稿库、场景A/B每日勾选清单，复制即用，帮二手监控店稳定获取流量，不碰违规脚本。</p>
+                    </div>
+                    <div class="featured-right">
+                        <span class="featured-icon">🐟</span>
+                    </div>
+                </a>
+
+                <a href="posts/天地伟业设备密码重置操作方法.html" class="article-card">
+                    <span class="card-tag">网络技术</span>
+                    <h3>天地伟业设备密码重置操作方法</h3>
+                    <div class="card-meta">
+                        <span>📅 2026年9月8日</span>
+                    </div>
+                </a>
+
+                <a href="posts/萤石C5T筒机忘记密码恢复教程.html" class="article-card">
+                    <span class="card-tag">网络技术</span>
+                    <h3>萤石 C5T 筒机忘记密码恢复教程</h3>
+                    <div class="card-meta">
+                        <span>📅 2026年9月2日</span>
+                    </div>
+                </a>
+
+                <!-- 其余普通卡片 -->
+                <a href="posts/华硕主机板设置通电开机，实现远程控制.html" class="article-card">
+                    <span class="card-tag">网络技术</span>
+                    <h3>华硕主机板设置通电开机，实现远程控制</h3>
+                    <div class="card-meta">
+                        <span>📅 2026年8月26日</span>
+                    </div>
+                </a>
+                <a href="posts/计算机二级WPS Office备考清单.html" class="article-card">
+                    <span class="card-tag">Thinking</span>
+                    <h3>计算机二级 WPS Office 备考清单（高频考点版）</h3>
+                    <div class="card-meta">
+                        <span>📅 2026年8月28日</span>
+                    </div>
+                </a>
+                <a href="posts/海康门禁系统常见的接线方法.html" class="article-card">
+                    <span class="card-tag">网络技术</span>
+                    <h3>海康门禁系统常见的接线方法</h3>
+                    <div class="card-meta">
+                        <span>📅 2026年8月22日</span>
+                    </div>
+                </a>
+                <a href="posts/360可视门铃拆解图.html" class="article-card">
+                    <span class="card-tag">监控器材</span>
+                    <h3>360可视门铃拆解图</h3>
+                    <div class="card-meta">
+                        <span>📅 2026年8月21日</span>
+                    </div>
+                </a>
+                <a href="posts/武汉恩施重庆旅游简明行程规划.html" class="article-card">
+                    <span class="card-tag">养宠经验</span>
+                    <h3>武汉恩施重庆旅游简明行程规划</h3>
+                    <div class="card-meta">
+                        <span>📅 2026年6月17日</span>
+                    </div>
+                </a>
+                <a href="posts/大华摄像机忘记密码恢复教程.html" class="article-card">
+                    <span class="card-tag">网络技术</span>
+                    <h3>大华摄像机忘记密码恢复教程</h3>
+                    <div class="card-meta">
+                        <span>📅 2026年5月26日</span>
+                    </div>
+                </a>
+                <a href="posts/关于海康A410摄像机的数据和指标.html" class="article-card">
+                    <span class="card-tag">监控器材</span>
+                    <h3>关于海康A410摄像机的数据和指标</h3>
+                    <div class="card-meta">
+                        <span>📅 2026年5月17日</span>
+                    </div>
+                </a>
+                <a href="posts/海康威视断尾线摄像机尾线转RJ45线序.html" class="article-card">
+                    <span class="card-tag">监控器材管理工具软件</span>
+                    <h3>海康威视断尾线摄像机尾线转RJ45线序</h3>
+                    <div class="card-meta">
+                        <span>📅 2026年3月3日</span>
+                        <span class="dot"></span>
+                        <span>14:13</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 特色区域 -->
+    <div class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">🌐</span>
+                    <h3>网络技术</h3>
+                    <p>路由器配置、系统安装、网络故障排查等实用教程</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📹</span>
+                    <h3>监控安防</h3>
+                    <p>海康威视、萤石云等监控设备的安装与维护经验</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🛠️</span>
+                    <h3>工具软件</h3>
+                    <p>各类管理工具、刷机工具的使用方法与技巧</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            © 2025–2026 嘉驰科技Blog · All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极简门禁接线法 - 嘉驰科技Blog</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; color: #333; line-height: 1.8; background: #f8f9fa; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        header { background: linear-gradient(135deg, #1a73e8, #0d47a1); color: white; padding: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        header .container { display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-size: 1.5rem; font-weight: 600; }
+        header h1 a { color: white; text-decoration: none; }
+        header nav a { color: rgba(255,255,255,0.85); text-decoration: none; margin-left: 20px; font-size: 0.9rem; transition: color 0.2s; }
+        header nav a:hover { color: white; }
+        .post-meta { color: #666; margin-bottom: 20px; font-size: 0.9rem; display: flex; gap: 15px; flex-wrap: wrap; align-items: center; }
+        .post-meta .tag { display: inline-block; background: #e8f0fe; color: #1a73e8; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; }
+        .post-content { background: white; padding: 30px 40px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .post-content h1 { font-size: 1.8rem; margin-bottom: 10px; color: #1a1a1a; }
+        .post-content h2 { font-size: 1.4rem; margin: 25px 0 10px; color: #1a1a1a; border-left: 3px solid #1a73e8; padding-left: 10px; }
+        .post-content h3 { font-size: 1.2rem; margin: 20px 0 8px; color: #333; }
+        .post-content p { margin-bottom: 15px; }
+        .post-content img { max-width: 100%; height: auto; border-radius: 4px; margin: 15px 0; display: block; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+        .post-content code { background: #f1f3f4; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; color: #d63384; }
+        .post-content pre { background: #282c34; color: #abb2bf; padding: 15px; border-radius: 6px; overflow-x: auto; margin: 15px 0; }
+        .post-content pre code { background: none; color: inherit; padding: 0; }
+        .post-content blockquote { border-left: 3px solid #1a73e8; padding: 10px 15px; margin: 15px 0; background: #f0f6ff; color: #555; }
+        .post-content ul, .post-content ol { padding-left: 25px; margin-bottom: 15px; }
+        .post-content li { margin-bottom: 5px; }
+        .post-content table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .post-content th, .post-content td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+        .post-content th { background: #f5f5f5; font-weight: 600; }
+        .post-content a { color: #1a73e8; text-decoration: none; }
+        .post-content a:hover { text-decoration: underline; }
+        .img-cap { text-align: center; color: #888; font-size: 0.85rem; margin: -8px 0 20px; }
+        footer { text-align: center; padding: 20px; color: #999; font-size: 0.85rem; margin-top: 30px; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #1a73e8; text-decoration: none; font-size: 0.95rem; }
+        .back-link:hover { text-decoration: underline; }
+        @media (max-width: 600px) {
+            .post-content { padding: 20px 15px; }
+            header .container { flex-direction: column; gap: 10px; }
+            header nav a { margin-left: 10px; margin-right: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="../index.html">嘉驰科技Blog</a></h1>
+            <nav>
+                <a href="../index.html">首页</a>
+                <a href="../articles.html">文章</a>
+                <a href="../about.html">关于</a>
+                <a href="../contact.html">联系</a>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <a href="../articles.html" class="back-link">← 返回文章列表</a>
+        <article class="post-content">
+            <h1>极简门禁接线法</h1>
+            <div class="post-meta">
+                <span>📅 2026年12月1日</span>
+                <span class="tag">网络技术</span>
+            </div>
+            <hr>
+
+            <blockquote>
+                装门禁最怕的不是接线多，而是"这根接哪、那根接哪"现场现想。本文把一套最常见的四件套门禁，整理成<b>照颜色接、两端同功能、不用记端子名</b>的傻瓜式方法，装多套也不会搞混。
+            </blockquote>
+
+            <h2>一、这套系统就四样东西</h2>
+            <p>以海康人脸门禁主机为例，一套标准门禁包含：</p>
+            <ul>
+                <li><b>门禁主机</b>：海康人脸识别终端（如 DS-K1T72M 等）</li>
+                <li><b>门禁电源</b>：兼容型门禁电源，本文按 <b>B 型</b>（NC 对 GND = 12V）讲</li>
+                <li><b>出门按钮</b>：标准出门按钮一只（无源开关，不分正负）</li>
+                <li><b>电磁锁</b>：磁力锁，断电开门</li>
+            </ul>
+            <p>本文不含破玻（应急敲碎按钮）。需要破玻的场合，本文末尾也给了扩展思路。</p>
+
+            <h2>二、核心思路：颜色 = 功能</h2>
+            <p>整套方法只用<b>两根网线</b>，两端都按 T568B 直通压线。关键就一句话：<b>同一根线两端同色同功能</b>——看到橙色就接"正"，棕色就接"负/地"，蓝色就接"开锁信号"。这样两端永远对得上，不用记端子名。</p>
+
+            <img src="../images/极简门禁接线法/image1.png" alt="门禁四件套极简接线图">
+            <p class="img-cap">四件套极简接线图：LOCK NO/COM 用红框大字单独标出</p>
+
+            <h2>三、最容易搞混的：主机 LOCK NO / LOCK COM</h2>
+            <p>海康主机上有一对端子叫 <code>LOCK NO</code> 和 <code>LOCK COM</code>，很多人卡在这里。用标准方式理解就不会错：</p>
+            <blockquote>
+                <b>LOCK NO / COM 就是主机里一对"没电的开关触点"（干接点），不分正负。</b><br>
+                把它当成墙上那个出门按钮的两个接线柱——一个送信号、一个搭地，<b>刷脸成功 = 主机自动按了一下按钮</b>。
+            </blockquote>
+            <ul>
+                <li><b>LOCK NO → 电源 PUSH</b>（走网线①蓝芯）—— 送开锁信号</li>
+                <li><b>LOCK COM → 搭主机 GND</b>（就近拧到主机 DC12V 黑线上，不占网线芯）—— 回路接地</li>
+            </ul>
+            <p>记住口诀：<b>NO 去找 PUSH，COM 去找地；刷脸一合，锁就放开。</b></p>
+            <p class="img-cap">⚠ 特别注意：电源箱自己的 NO/COM 是电源继电器触点（B 型空着不用），跟主机的 LOCK NO/COM 不是一回事，别找错地方。</p>
+
+            <h2>四、两根网线的色标分配</h2>
+
+            <h3>网线①：电源箱 ←→ 主机 / 按钮侧（8 芯）</h3>
+            <table>
+                <tr><th>芯色（两端一样）</th><th>电源端接</th><th>主机 / 门边端接</th></tr>
+                <tr><td>橙白＋橙（并联）</td><td>+12V</td><td>主机 DC12V 红（正极）</td></tr>
+                <tr><td>棕白＋棕（并联）</td><td>GND</td><td>主机 DC12V 黑（负极）</td></tr>
+                <tr><td><b>蓝</b></td><td><b>PUSH</b></td><td><b>主机 LOCK NO ★刷脸开锁</b></td></tr>
+                <tr><td>蓝白</td><td>PUSH</td><td>出门按钮 一端</td></tr>
+                <tr><td>绿</td><td>GND</td><td>出门按钮 另一端（公共地）</td></tr>
+                <tr><td>绿白</td><td>空着不用</td><td>空着（没装破玻）</td></tr>
+            </table>
+            <p>主机 <b>LOCK COM 不占网线芯</b>：在主机那头，把 LOCK COM 尾线直接拧到主机 DC12V 黑线上（搭地）即可。</p>
+
+            <h3>网线②：电源箱 ←→ 电磁锁（只用 4 芯）</h3>
+            <table>
+                <tr><th>芯色（两端一样）</th><th>电源端接</th><th>锁端接</th></tr>
+                <tr><td>橙白＋橙（并联）</td><td>NC（12V 常闭输出）</td><td>电磁锁 ＋（红）</td></tr>
+                <tr><td>棕白＋棕（并联）</td><td>GND</td><td>电磁锁 －（黑）</td></tr>
+            </table>
+            <p>另外 4 芯（蓝/蓝白/绿/绿白）<b>当场剪短不用</b>——少 4 根线就少 4 个出错机会，这是防呆最关键的一步。</p>
+
+            <img src="../images/极简门禁接线法/image2.png" alt="门禁四件套最终施工图纸带色标">
+            <p class="img-cap">最终施工图：电源端与主机端分开标，每个端子压哪几根用色块画出</p>
+
+            <h2>五、防呆四招：怎么接才不搞混</h2>
+            <ol>
+                <li><b>两头线序完全一样</b>（T568B 直通），颜色 = 功能，看到啥颜色接啥功能。</li>
+                <li><b>网线②只用 4 芯，多余 4 芯当场剪短。</b></li>
+                <li><b>并联的两芯先拧成一股、套冷压端头</b>，现场当"一根线"压，绝不会漏接。</li>
+                <li><b>电源箱按端子分组接</b>，接完一个端子再走下一个，别一根根来回跳。</li>
+            </ol>
+            <p>电源箱四个端子的压线明细：</p>
+            <ul>
+                <li><b>+12V</b>：只压 ①橙白＋橙</li>
+                <li><b>GND</b>：压 ①棕白＋棕 ＋ ②棕白＋棕 ＋ ①绿（共 6 根芯，一次压完）</li>
+                <li><b>PUSH</b>：压 ①蓝 ＋ ①蓝白</li>
+                <li><b>NC</b>：只压 ②橙白＋橙</li>
+            </ul>
+            <p>最省事的大招：装多套时，在家/车上提前把两根网线两端压好端头、按颜色贴标签，到现场只管对颜色插，几秒搞定一套。</p>
+
+            <h2>六、LOCK COM 到底怎么"就近搭地"</h2>
+            <p>很多人对"就近搭主机地"没概念，这里讲死这个动作：</p>
+            <blockquote>
+                把主机 <b>LOCK COM 棕线剥头，拧到主机 DC12V 黑线（负极）上，胶布包严</b>。不用再单独拉线回电源箱——因为黑线本身已走网线①棕白/棕回到电源 GND，COM 搭黑线 = COM 也到了电源 GND。
+            </blockquote>
+            <p>回路这样走：电源 PUSH → 蓝线 → LOCK NO →（刷脸闭合）→ LOCK COM → 拧着的黑线 → 棕白/棕 → 电源 GND，短接 PUSH/GND → 继电器吸合 → NC 断 → 锁释放开门。</p>
+            <p>现场注意：只把 LOCK COM 拧到黑线，别碰红线（+12V，接了短路）、别碰 NC/NO；拧完用通断档量一下 COM 和黑线应相通。</p>
+
+            <img src="../images/极简门禁接线法/image3.png" alt="LOCK COM 就近搭主机地特写">
+            <p class="img-cap">LOCK COM 就近搭主机地特写：棕线与黑线拧一起</p>
+
+            <h2>七、COM 搭地是不是所有电源都通用？</h2>
+            <p><b>不通用，要分情况。</b>但海康主机 ＋ 普通门禁电源是标准配置，搭主机 GND 没问题。判断只看本质：<b>COM 搭地的目的，是让 COM 到达"电源 GND"这个电位</b>——不是非得搭在主机 GND 上。</p>
+            <table>
+                <tr><th>情况</th><th>判断</th><th>怎么接</th></tr>
+                <tr><td>① 通用</td><td>干接点 ＋ 对地短接 ＋ 共地</td><td>搭主机 GND / 电源 GND / 单独拉线都对</td></tr>
+                <tr><td>② 要分</td><td>主机有源输出（COM 带电）</td><td>别搭地，按主机说明书接</td></tr>
+                <tr><td>③ 要分</td><td>主机独立供电、不共地</td><td>COM 单独拉一根线回电源 GND</td></tr>
+                <tr><td>④ 要分</td><td>电源 PUSH 有源触发</td><td>查电源说明书，接法可能相反</td></tr>
+            </table>
+            <p>换主机或电源别猜，万用表量两下就知道：<b>通断档量主机 GND ↔ 电源 GND</b>（响 = 共地可搭）；<b>电压档量 LOCK COM 对 GND</b>（0V = 干接点可搭，有电压 = 有源别搭）。</p>
+
+            <img src="../images/极简门禁接线法/image5.png" alt="COM 搭 GND 通用性判断图">
+            <p class="img-cap">COM 搭 GND 通用性判断：四种情况 + 现场两步判断法</p>
+
+            <h2>八、出门按钮：接电源还是接主机？</h2>
+            <p>两种都可行。日常更推荐<b>直通主机</b>——按钮和主机都在门边，线短、省网线芯、主机有开门记录。但有两个前提：主机得有 <code>EXIT</code>（出门按钮）输入口；且主机死机/没电时按钮会失灵。</p>
+            <ul>
+                <li><b>直通主机（推荐）</b>：按钮一端进主机 EXIT、一端进主机 GND；电源端 PUSH 只压 ①蓝一根。网线①可剪掉蓝白/绿/绿白三芯。</li>
+                <li><b>直通电源</b>：按钮蓝白 → 电源 PUSH、绿 → 电源 GND；不经过主机，主机坏了也能开门，适合没有 EXIT 口的主机或要硬保底的场合。</li>
+            </ul>
+            <p>在海康主机尾线里找"出门按钮 / EXIT / EXIT BUTTON"字样，有的话直接接。记住一句：<b>LOCK NO 那根蓝线，是刷脸和按钮两条路共同的开门出口。</b></p>
+
+            <img src="../images/极简门禁接线法/image4.png" alt="出门按钮接电源还是接主机对比图">
+            <p class="img-cap">出门按钮两种接法对比：直通主机更省事，直通电源更硬</p>
+
+            <h2>九、接完怎么验收</h2>
+            <ol>
+                <li>电源 +12V 对 GND ≈ 12V；NC 对 GND ≈ 12V（B 型正常）。</li>
+                <li>锁两端（NC 对 GND）≈ 12V，电磁锁吸住；低于 10.5V 查线径/压接。</li>
+                <li>刷脸或按按钮：继电器"哒"一声，锁两端变 0V，锁释放 = 成功。</li>
+                <li>通断档：棕对（地）与锁负相通；LOCK COM 与主机黑线相通。</li>
+            </ol>
+            <p>出问题先按颜色找线，别猜端子名。</p>
+
+            <h2>十、口诀汇总</h2>
+            <blockquote>
+                橙正棕负蓝开锁，蓝白按钮绿搭地；②号锁线留橙棕、其余四芯全剪掉。<br>
+                主机 NO 去找 PUSH，COM 拧到黑线搭地；锁正极走 NC。<br>
+                并联芯先拧一股压，按端子一组一组接；电源端 NO/COM 空着不用。
+            </blockquote>
+            <p>方法固定下来以后，每套门禁照这套色标走就行，不用再现场琢磨。你装过几套之后，闭着眼都能接对。</p>
+
+            <hr>
+            <p><strong>发布日期</strong>：2026-12-01</p>
+            <p><strong>标签</strong>：#网络技术 #门禁 #海康威视 #接线 #弱电</p>
+        </article>
+        <footer>© 2025 嘉驰科技Blog. All rights reserved.</footer>
+    </div>
+</body>
+</html>
