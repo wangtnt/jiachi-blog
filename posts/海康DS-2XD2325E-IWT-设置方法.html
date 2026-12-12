@@ -40,7 +40,22 @@
             .post-content { padding: 20px 15px; }
             header .container { flex-direction: column; gap: 10px; }
             header nav a { margin-left: 10px; margin-right: 10px; }
+            .step-body { font-size: 1.05rem; }
         }
+        /* ===== 醒目的步骤说明 ===== */
+        .lead { font-size: 1.1rem; color: #444; background: #f8f9fa; border-radius: 8px; padding: 14px 18px; }
+        .step { display: flex; align-items: flex-start; gap: 14px; background: #f0f6ff; border: 1px solid #d4e4fc; border-left: 5px solid #1a73e8; border-radius: 10px; padding: 16px 20px; margin: 20px 0; }
+        .step-num { flex: 0 0 38px; height: 38px; border-radius: 50%; background: #1a73e8; color: #fff; font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+        .step-body { font-size: 1.2rem; font-weight: 700; color: #12305c; line-height: 1.6; }
+        .step-body small { display: block; font-size: 1.02rem; font-weight: 400; color: #555; margin-top: 6px; line-height: 1.75; }
+        .tip-box { background: #fff8e1; border: 1px solid #ffe082; border-left: 5px solid #f9a825; border-radius: 10px; padding: 16px 20px; margin: 20px 0; font-size: 1.1rem; line-height: 2; }
+        .tip-box strong { color: #c62828; font-size: 1.35rem; letter-spacing: .5px; }
+        .tip-box small { display: block; color: #777; font-size: .95rem; }
+        .zoom-img { cursor: zoom-in; }
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 9999; align-items: center; justify-content: center; padding: 24px; }
+        .lightbox:target { display: flex; }
+        .lightbox img { max-width: 100%; max-height: 90vh; box-shadow: none; margin: 0; }
+        .lightbox .lb-close { position: absolute; top: 16px; right: 24px; color: #fff; font-size: 2.2rem; text-decoration: none; line-height: 1; }
             /* ===== 浏览量计数器 ===== */
         .visit-counter { text-align: center; color: #999; font-size: 0.82rem; margin-top: 10px; line-height: 1.9; }
         .visit-counter span { color: #1a73e8; font-weight: 600; }
@@ -68,17 +83,37 @@
                 
                 <span class="tag">网络技术</span>
             </div>
-            <p>Created at: 2025年9月25日 11:50</p>
-<p>Tags: 网络技术</p>
-<p>日期: 2025年9月25日</p>
-<p>1、设备到手后先，按复位键大概15秒，会听到设备说“设备已复位”</p>
-<p><img src="../images/海康DS-2XD2325E-IWT 设置方法/dfaf347dd9911faca86ce8cff2399638.jpg" alt="dfaf347dd9911faca86ce8cff2399638.jpg" loading="lazy"></p>
-<p>2、设备复位后，请用手机萤石云视频APP添加设备【注意：用设备的序列号添加】</p>
-<p><img src="../images/海康DS-2XD2325E-IWT 设置方法/a7b86a314111e074b1db6e939c3d9bc6.jpg" alt="a7b86a314111e074b1db6e939c3d9bc6.jpg" loading="lazy"></p>
-<p><img src="../images/海康DS-2XD2325E-IWT 设置方法/70bb77c0d3e3e6229490f97c7e2ae7e9.jpg" alt="70bb77c0d3e3e6229490f97c7e2ae7e9.jpg" loading="lazy"></p>
-<p>3、按APP提示输入WIFI网路的ID名和WIFI密码</p>
-<p>4、如需海康录像机   用户名：admin  密码：Hik+验证码</p>
-<p><img src="../images/海康DS-2XD2325E-IWT 设置方法/c543911809691af973b376a900c4361f.jpg" alt="c543911809691af973b376a900c4361f.jpg" loading="lazy"></p>
+            <p class="lead">海康 DS-2XD2325E-IWT 无线摄像头设置方法，一共 4 步，照着做就行。<strong>点图片可以放大看细节</strong>。</p>
+
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-body">恢复出厂设置<small>设备到手后先按住复位键大概 15 秒，会听到设备语音提示"设备已复位"。</small></div>
+            </div>
+            <p><a href="#img1"><img class="zoom-img" src="../images/海康DS-2XD2325E-IWT 设置方法/dfaf347dd9911faca86ce8cff2399638.jpg" alt="步骤1 按住复位键15秒" loading="lazy"></a></p>
+
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-body">用萤石云视频 APP 添加设备<small>设备复位后，用手机"萤石云视频"APP 添加设备。<strong style="color:#c62828;">注意：要用设备的序列号添加</strong>（不是用扫码方式）。</small></div>
+            </div>
+            <p><a href="#img2"><img class="zoom-img" src="../images/海康DS-2XD2325E-IWT 设置方法/a7b86a314111e074b1db6e939c3d9bc6.jpg" alt="步骤2 萤石云APP添加设备" loading="lazy"></a></p>
+            <p><a href="#img3"><img class="zoom-img" src="../images/海康DS-2XD2325E-IWT 设置方法/70bb77c0d3e3e6229490f97c7e2ae7e9.jpg" alt="步骤2 序列号添加设备" loading="lazy"></a></p>
+
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-body">输入 WiFi 名称和密码<small>按 APP 提示，输入 WiFi 网络的 ID 名（SSID）和 WiFi 密码。</small></div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-body">如需接海康录像机<small>在录像机通道管理里添加该设备，用下面的账号密码登录。</small></div>
+            </div>
+            <div class="tip-box">👤 用户名：<strong>admin</strong><br>🔑 密码：<strong>Hik+验证码</strong><small>验证码＝设备机身标签上的验证码；注意 Hik 大小写和中间的 + 号。</small></div>
+            <p><a href="#img4"><img class="zoom-img" src="../images/海康DS-2XD2325E-IWT 设置方法/c543911809691af973b376a900c4361f.jpg" alt="步骤4 录像机添加设备" loading="lazy"></a></p>
+
+            <div class="lightbox" id="img1"><a href="#" class="lb-close">×</a><img src="../images/海康DS-2XD2325E-IWT 设置方法/dfaf347dd9911faca86ce8cff2399638.jpg" alt="步骤1 复位"></div>
+            <div class="lightbox" id="img2"><a href="#" class="lb-close">×</a><img src="../images/海康DS-2XD2325E-IWT 设置方法/a7b86a314111e074b1db6e939c3d9bc6.jpg" alt="步骤2 添加设备"></div>
+            <div class="lightbox" id="img3"><a href="#" class="lb-close">×</a><img src="../images/海康DS-2XD2325E-IWT 设置方法/70bb77c0d3e3e6229490f97c7e2ae7e9.jpg" alt="步骤2 序列号"></div>
+            <div class="lightbox" id="img4"><a href="#" class="lb-close">×</a><img src="../images/海康DS-2XD2325E-IWT 设置方法/c543911809691af973b376a900c4361f.jpg" alt="步骤4 录像机"></div>
         </article>
         <footer>
     <div class="visit-counter">
